@@ -28,3 +28,5 @@ A game session is treated as **completed** once its `status` is set to `'closed'
 - Verified layered structure (`routes`, `validators`, `controllers`, `services`, `repositories`, `models`) and centralized error handling (`AppError`, `constraint-map.js`, `error-handler.js`).
 - Verified role guards (`X-Demo-User`, `X-Hub-Key`), `403` ownership/role checks, `409` conflict handling (`ALREADY_IN_GAME` and constraints), and `closed` session completion behavior.
 - Tested endpoints using `postman/quiz-climb-week11.postman_collection.json`.
+
+Live API: https://quiz-climb.onrender.com/api/v1
