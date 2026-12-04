@@ -22,7 +22,7 @@ async function login(req, res, next) {
 
 async function me(req, res, next) {
   try {
-    const user = await authService.me(req.account);
+    const user = await authService.me(req.user);
     return res.status(200).json({ user });
   } catch (err) {
     return next(err);
