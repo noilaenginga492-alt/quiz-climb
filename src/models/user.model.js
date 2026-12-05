@@ -6,25 +6,44 @@ module.exports = (sequelize) => {
   const User = sequelize.define(
     'User',
     {
-      id: {
+      user_id: {
         type: DataTypes.INTEGER,
+        field: 'id',
         primaryKey: true,
         autoIncrement: true,
         allowNull: false,
       },
-      username: {
-        type: DataTypes.STRING(24),
+      school_id: {
+        type: DataTypes.STRING(20),
         allowNull: false,
         unique: true,
       },
-      password: {
-        type: DataTypes.STRING,
+      full_name: {
+        type: DataTypes.STRING(100),
         allowNull: false,
       },
-      role: {
-        type: DataTypes.STRING,
+      email: {
+        type: DataTypes.STRING(255),
         allowNull: false,
-        defaultValue: 'player',
+        unique: true,
+      },
+      role: {
+        type: DataTypes.STRING(20),
+        allowNull: false,
+        defaultValue: 'PLAYER',
+      },
+      password_hash: {
+        type: DataTypes.STRING(60),
+        allowNull: true,
+      },
+      username: {
+        type: DataTypes.STRING(24),
+        allowNull: true,
+        unique: true,
+      },
+      password: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
       },
     },
     {
@@ -33,6 +52,14 @@ module.exports = (sequelize) => {
       timestamps: true,
       createdAt: 'created_at',
       updatedAt: 'updated_at',
+      defaultScope: {
+        attributes: { exclude: ['password_hash', 'password'] },
+      },
+      scopes: {
+        withPassword: {
+          attributes: { include: ['password_hash'] },
+        },
+      },
     }
   );
 
