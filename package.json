@@ -9,7 +9,9 @@
     "dev": "nodemon server.js",
     "db:create": "node create-db.js",
     "check": "node --test",
-    "test": "jest"
+    "test": "jest",
+    "db:reset": "node scripts/db-wipe.js && sequelize-cli db:migrate && sequelize-cli db:seed:all"
+
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
