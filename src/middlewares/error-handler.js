@@ -31,7 +31,8 @@ function errorHandler(err, req, res, next) {
 
   const mappedConstraint = matchConstraint(err);
   if (mappedConstraint) {
-    return res.status(mappedConstraint.status).json({
+    const statusCode = Number.isInteger(mappedConstraint.status) ? mappedConstraint.status : 500;
+    return res.status(statusCode).json({
       error: {
         code: mappedConstraint.code,
         message: mappedConstraint.message
@@ -58,7 +59,8 @@ function errorHandler(err, req, res, next) {
     if (err.details) {
       payload.error.details = err.details;
     }
-    return res.status(err.statusCode).json(payload);
+    const statusCode = Number.isInteger(err.statusCode) ? err.statusCode : 500;
+    return res.status(statusCode).json(payload);
   }
 
   console.error(err);
