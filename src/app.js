@@ -17,7 +17,7 @@ app.get('/', (req, res) => res.send('QuizClimb Backend API is running!'));
 app.get('/api/v1/game-info', (req, res) => res.json(gameInfo));
 app.get('/api/v1/health', async (req, res, next) => {
   try { await sequelize.authenticate(); res.json({ database: 'up' }); }
-  catch (e) { next(new AppError(503, 'DB_UNAVAILABLE', 'DB failed')); }
+  catch (e) { console.error('[health]', e); next(new AppError(503, 'DB_UNAVAILABLE', 'DB failed')); }
 });
 app.get('/api/v1/results', async (req, res, next) => {
   try {
