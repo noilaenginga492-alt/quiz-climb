@@ -1,30 +1,20 @@
-'use strict';
-
+// An error the client is allowed to see. It carries the HTTP status, a code
+// for programs to check and a message for people to read.
+// Services throw these. The error handler turns them into the shared error JSON.
 class AppError extends Error {
-  constructor(message, statusCode = 500, details = null, code = null) {
+  constructor(status, code, message, details) {
     super(message);
     this.name = 'AppError';
-    this.statusCode = statusCode;
-    this.details = details;
-    this.code = code || AppError.defaultCodeForStatus(statusCode);
-  }
-
-  static defaultCodeForStatus(statusCode) {
-    switch (statusCode) {
-      case 400:
-        return 'BAD_REQUEST';
-      case 401:
-        return 'AUTH_REQUIRED';
-      case 403:
-        return 'FORBIDDEN';
-      case 404:
-        return 'NOT_FOUND';
-      case 409:
-        return 'CONFLICT';
-      default:
-        return 'INTERNAL_ERROR';
-    }
+    this.status = status;
+    this.code = code;
+    if (details) this.details = details;
   }
 }
 
-module.exports = { AppError };
+const badRequest = (code, message, details) => new AppError(400, code, message, details);
+const unauthorized = (message = 'Log in first: send the header Authorization: Bearer <token>.', code = 'AUTH_REQUIRED') => new AppError(401, code, message);
+const forbidden = (message = 'You are not allowed to do that.') => new AppError(403, 'FORBIDDEN', message);
+const notFound = (code, message) => new AppError(404, code, message);
+const conflict = (code, message) => new AppError(409, code, message);
+
+module.exports = { AppError, badRequest, unauthorized, forbidden, notFound, conflict };

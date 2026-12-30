@@ -5,7 +5,7 @@ module.exports = {
   async up(queryInterface, Sequelize) {
     // 1. Fetch 3 created users from the users table
     const [users] = await queryInterface.sequelize.query(
-      `SELECT id FROM "users" ORDER BY id ASC LIMIT 3;`
+      `SELECT id FROM users ORDER BY id ASC LIMIT 3;`
     );
     const primaryUserId = users[0].id;
 
@@ -19,7 +19,7 @@ module.exports = {
     }]);
 
     const [questionSet] = await queryInterface.sequelize.query(
-      `SELECT id FROM "question_sets" LIMIT 1;`
+      `SELECT id FROM question_sets LIMIT 1;`
     );
     const questionSetId = questionSet[0].id;
 
@@ -42,7 +42,7 @@ module.exports = {
     }]);
 
     const [gameSession] = await queryInterface.sequelize.query(
-      `SELECT id FROM "game_sessions" WHERE status = 'CLOSED' LIMIT 1;`
+      `SELECT id FROM game_sessions WHERE status = 'CLOSED' LIMIT 1;`
     );
     const gameSessionId = gameSession[0].id;
 

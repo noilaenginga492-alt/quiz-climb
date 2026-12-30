@@ -24,7 +24,7 @@ async function findFinishedGamePlayers(since) {
     JOIN players p ON p.game_session_id = s.id
     JOIN users u ON u.id = p.user_id
     WHERE s.status = 'CLOSED'
-      AND (CAST(:since AS timestamptz) IS NULL OR s.updated_at > CAST(:since AS timestamptz))
+      AND (CAST(:since AS DATETIME) IS NULL OR s.updated_at > CAST(:since AS DATETIME))
     ORDER BY s.updated_at DESC, p.score DESC
   `;
 

@@ -6,8 +6,11 @@ const config = require('../../config/config.js')[env];
 
 const sequelize = new Sequelize(config.database, config.username, config.password, {
   host: config.host,
+  port: config.port,
   dialect: config.dialect,
   logging: false,
+  ...(config.dialectOptions ? { dialectOptions: config.dialectOptions } : {}),
+  ...(config.pool ? { pool: config.pool } : {}),
 });
 
 const User = require('./user.model')(sequelize);
