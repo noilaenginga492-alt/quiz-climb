@@ -10,8 +10,20 @@ const baseConfig = {
   logging: false,
 };
 
+const sslConfig =
+  process.env.DB_SSL === 'true'
+    ? {
+        dialectOptions: {
+          ssl: {
+            require: true,
+            rejectUnauthorized: false,
+          },
+        },
+      }
+    : {};
+
 module.exports = {
-  development: { ...baseConfig },
-  test: { ...baseConfig },
-  production: { ...baseConfig },
+  development: { ...baseConfig, ...sslConfig },
+  test: { ...baseConfig, ...sslConfig },
+  production: { ...baseConfig, ...sslConfig },
 };
