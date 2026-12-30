@@ -3,7 +3,7 @@ require("dotenv").config();
 const REQUIRED = ["DB_HOST", "DB_NAME", "DB_USER", "JWT_SECRET", "CORS_ORIGINS"];
 for (const key of REQUIRED) {
   if (!process.env[key]) {
-    throw new Error(Missing required environment variable: ${key});
+    throw new Error(`Missing required environment variable: ${key}`);
   }
 }
 

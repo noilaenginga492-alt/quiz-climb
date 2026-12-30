@@ -49,20 +49,23 @@ function errorHandler(err, req, res, next) {
     });
   }
 
-  if (err instanceof AppError) {
+  const statusCode = Number.isInteger(err && err.statusCode)
+    ? err.statusCode
+    : (Number.isInteger(err && err.status) ? err.status : null);
+
+  if ((err instanceof AppError) || statusCode) {
+    const codeToUse = statusCode || 400;
     const payload = {
       error: {
-        code: err.code || 'APP_ERROR',
-        message: err.message
+        code: (err && (err.code || err.errorCode)) || 'ERROR',
+        message: (err && err.message) || 'Request failed'
       }
     };
-    if (err.details) {
+    if (err && err.details) {
       payload.error.details = err.details;
     }
-    const statusCode = Number.isInteger(err.statusCode) ? err.statusCode : 500;
-    return res.status(statusCode).json(payload);
+    return res.status(codeToUse).json(payload);
   }
-
   console.error(err);
   return res.status(500).json({
     error: {
