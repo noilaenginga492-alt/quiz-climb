@@ -10,7 +10,7 @@
                     "db:create":  "node create-db.js",
                     "check":  "node --test",
                     "test":  "jest --runInBand",
-                    "db:reset":  "node scripts/db-wipe.js \u0026\u0026 npx sequelize-cli db:migrate \u0026\u0026 npx sequelize-cli db:seed:all"
+                    "db:reset": "node scripts/db-wipe.js && npx sequelize-cli db:migrate && npx sequelize-cli db:seed:all"
                 },
     "dependencies":  {
                          "bcryptjs":  "^3.0.3",
@@ -36,3 +36,4 @@
                             "supertest":  "^7.3.2"
                         }
 }
+
